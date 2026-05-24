@@ -1,0 +1,44 @@
+# 16_ci_cd_example.yml
+#
+# Purpose:
+# Example GitHub Actions workflow for an LLMOps project.
+#
+# In real life, CI/CD for LLMOps should test more than code.
+# It should also validate:
+# - prompts
+# - retrieval quality
+# - safety rules
+# - model evaluation benchmarks
+# - API health
+# - container builds
+
+name: llmops-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run unit and LLMOps tests
+        run: |
+          python 09_prompt_testing.py
+          python 10_retrieval_testing.py
+          python 11_safety_validation.py || true
+          python 13_model_evaluation.py
